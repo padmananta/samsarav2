@@ -3,10 +3,10 @@ name: Auto-Generate Direct Links
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Allows you to run it manually
+  workflow_dispatch:
 
 permissions:
-  contents: write # Needed to save the new index.html file
+  contents: write
 
 jobs:
   build:
@@ -32,48 +32,44 @@ jobs:
                   h1 { color: #333; }
                   h2 { color: #555; border-bottom: 2px solid #ddd; padding-bottom: 5px; margin-top: 30px;}
                   ul { list-style-type: none; padding: 0; }
-                  li { display: flex; align-items: center; margin: 10px 0; padding: 15px; background: white; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+                  li { margin: 10px 0; padding: 15px; background: white; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
                   a { text-decoration: none; color: #0366d6; font-size: 18px; font-weight: bold; }
                   a:hover { text-decoration: underline; }
                   .size { color: #666; font-size: 14px; margin-left: 10px; }
-                  .thumb { width: 60px; height: 80px; object-fit: cover; border-radius: 4px; margin-right: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); flex-shrink: 0; }
+                  .gallery { display: flex; flex-wrap: wrap; gap: 15px; }
+                  .gallery li { list-style: none; padding: 10px; text-align: center; }
+                  .gallery img { max-width: 200px; max-height: 260px; display: block; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+                  .gallery a { font-size: 14px; font-weight: normal; display: block; margin-top: 8px; word-break: break-word; }
               </style>
           </head>
           <body>
               <h1>📚 My Library</h1>
           """
 
-          # Map thumbnails by base filename (no extension, lowercase)
-          thumb_dir = "thumbnails"
-          image_exts = (".jpg", ".jpeg", ".png", ".webp", ".gif")
-          thumbs = {}
-          if os.path.exists(thumb_dir):
-              for t in os.listdir(thumb_dir):
-                  if t.lower().endswith(image_exts):
-                      base = os.path.splitext(t)[0].lower()
-                      thumbs[base] = t
-
-          # Books only
-          folder, title = "books", "📖 Books"
-          if os.path.exists(folder):
-              html_content += f"<h2>{title}</h2>\n<ul>\n"
-              files = sorted([f for f in os.listdir(folder) if os.path.isfile(os.path.join(folder, f))])
-
+          # Books
+          if os.path.exists("books"):
+              html_content += "<h2>📖 Books</h2>\n<ul>\n"
+              files = sorted([f for f in os.listdir("books") if os.path.isfile(os.path.join("books", f))])
               if not files:
                   html_content += "<li>No files yet.</li>\n"
-
               for file in files:
-                  file_url = f"./{folder}/{file}".replace(" ", "%20")
-                  file_path = os.path.join(folder, file)
-                  size_mb = round(os.path.getsize(file_path) / (1024 * 1024), 2)
+                  file_url = f"./books/{file}".replace(" ", "%20")
+                  size_mb = round(os.path.getsize(os.path.join("books", file)) / (1024 * 1024), 2)
+                  html_content += f'<li><a href="{file_url}" target="_blank">{file}</a> <span class="size">({size_mb} MB)</span></li>\n'
+              html_content += "</ul>\n"
 
-                  base = os.path.splitext(file)[0].lower()
-                  thumb_html = ""
-                  if base in thumbs:
-                      thumb_url = f"./{thumb_dir}/{thumbs[base]}".replace(" ", "%20")
-                      thumb_html = f'<img class="thumb" src="{thumb_url}" alt="" loading="lazy">'
-
-                  html_content += f'<li>{thumb_html}<div><a href="{file_url}" target="_blank">{file}</a> <span class="size">({size_mb} MB)</span></div></li>\n'
+          # Thumbnails / Images
+          image_exts = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+          if os.path.exists("thumbnails"):
+              html_content += "<h2>🖼️ Images</h2>\n<ul class=\"gallery\">\n"
+              images = sorted([f for f in os.listdir("thumbnails")
+                               if os.path.isfile(os.path.join("thumbnails", f))
+                               and f.lower().endswith(image_exts)])
+              if not images:
+                  html_content += "<li>No images yet.</li>\n"
+              for img in images:
+                  img_url = f"./thumbnails/{img}".replace(" ", "%20")
+                  html_content += f'<li><a href="{img_url}" target="_blank"><img src="{img_url}" alt="{img}" loading="lazy">{img}</a></li>\n'
               html_content += "</ul>\n"
 
           html_content += "</body></html>"
