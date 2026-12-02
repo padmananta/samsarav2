@@ -10,17 +10,25 @@
         h1 { color: #333; }
         h2 { color: #555; border-bottom: 2px solid #ddd; padding-bottom: 5px; margin-top: 30px;}
         ul { list-style-type: none; padding: 0; }
-        li { display: flex; align-items: center; margin: 10px 0; padding: 15px; background: white; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        li { margin: 10px 0; padding: 15px; background: white; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         a { text-decoration: none; color: #0366d6; font-size: 18px; font-weight: bold; }
         a:hover { text-decoration: underline; }
         .size { color: #666; font-size: 14px; margin-left: 10px; }
-        .thumb { width: 60px; height: 80px; object-fit: cover; border-radius: 4px; margin-right: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); flex-shrink: 0; }
+        .gallery { display: flex; flex-wrap: wrap; gap: 15px; }
+        .gallery li { list-style: none; padding: 10px; text-align: center; }
+        .gallery img { max-width: 200px; max-height: 260px; display: block; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+        .gallery a { font-size: 14px; font-weight: normal; display: block; margin-top: 8px; word-break: break-word; }
     </style>
 </head>
 <body>
     <h1>📚 My Library</h1>
 <h2>📖 Books</h2>
 <ul>
-<li><div><a href="./books/GUIDEBOOKS" target="_blank">GUIDEBOOKS</a> <span class="size">(0.0 MB)</span></div></li>
+<li><a href="./books/GUIDEBOOKS" target="_blank">GUIDEBOOKS</a> <span class="size">(0.0 MB)</span></li>
+</ul>
+<h2>🖼️ Images</h2>
+<ul class="gallery">
+<li><a href="./thumbnails/srimad_devi_book1.png" target="_blank"><img src="./thumbnails/srimad_devi_book1.png" alt="srimad_devi_book1.png" loading="lazy">srimad_devi_book1.png</a></li>
+<li><a href="./thumbnails/srimad_project_cover.png" target="_blank"><img src="./thumbnails/srimad_project_cover.png" alt="srimad_project_cover.png" loading="lazy">srimad_project_cover.png</a></li>
 </ul>
 </body></html>
